@@ -1,8 +1,12 @@
-const TaskComponent = () => {
+import { useContext } from "react";
+import { TasksContext } from "../Context/TasksContext";
+
+const TaskComponent = ({ task }) => {
+  const { state, dispatch } = useContext(TasksContext);
   return (
     <>
       <li className="w-full flex justify-between items-center  p-5">
-        <p>This is a task</p>
+        <p>{task.task}</p>
 
         <div className="flex gap-2">
           <button className="p-2 bg-green-600 rounded-md text-white">

@@ -1,13 +1,36 @@
-import React from "react";
+import { useContext, useEffect } from "react";
+import { TasksContext } from "../Context/TasksContext";
 
 const FormComponent = () => {
+  const { state, dispatch } = useContext(TasksContext);
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    const task = { task: state.inputValue, id: Date.now(), isComplete: false };
+    if (task.task.trim().length === 0) {
+      alert("Please inter a valid task description!!!");
+      dispatch({ type: "SET_INPUT_VALUE", payload: "" });
+      return;
+    }
+    dispatch({ type: "SET_TASKS", payload: task });
+    dispatch({ type: "SET_INPUT_VALUE", payload: "" });
+  };
+
+  const handleChange = (e) => {
+    dispatch({ type: "SET_INPUT_VALUE", payload: e.target.value });
+  };
+
+  useEffect(() => {
+    console.log(state.inputValue);
+  }, [state]);
   return (
     <div className="w-full md:w-2/4">
-      <form action="" className="flex gap-4 w-full p-5">
+      <form onSubmit={handleSubmit} className="flex gap-4 w-full p-5">
         <input
           type="text"
           placeholder="Describe your next task here..."
-          className="border border-gray-400 flex-1 p-2 rounded-md focus:outline-none focus:ring focus:ring-violet-300 "
+          className="border border-gray-400 flex-1 p-2 rounded-md focus:outline-none focus:ring focus:ring-violet-300"
+          value={state.inputValue}
+          onChange={handleChange}
         />
         <button
           type="submit"
