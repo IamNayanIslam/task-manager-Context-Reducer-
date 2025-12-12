@@ -1,4 +1,4 @@
-import { createContext, useReducer } from "react";
+import { createContext, useEffect, useReducer } from "react";
 import { TasksReducer } from "../Reducer/TasksReducer";
 
 export const TasksContext = createContext({
@@ -9,12 +9,19 @@ export const TasksContext = createContext({
 const INITIAL_TASKS = {
   tasks: [],
   inputValue: "",
-  itemToBeUpdatedID: 0,
+  itemToBeUpdatedId: 0,
   isUpdating: false,
 };
 
 export const TasksContextProvider = ({ children }) => {
-  const [state, dispatch] = useReducer(TasksReducer, INITIAL_TASKS);
+  const [state, dispatch] = useReducer(
+    TasksReducer,
+    JSON.parse(localStorage.getItem("state")) || INITIAL_TASKS
+  );
+
+  useEffect(() => {
+    localStorage.setItem("state", JSON.stringify(state));
+  });
 
   const values = { state, dispatch };
 

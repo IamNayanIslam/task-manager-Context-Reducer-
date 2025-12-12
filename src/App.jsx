@@ -7,7 +7,7 @@ function App() {
   const { state } = useContext(TasksContext);
   return (
     <>
-      <div className="w-full min-h-screen flex flex-col items-center justify-center ">
+      <div className="w-full min-h-screen flex flex-col items-center mt-10">
         <FormComponent />
         <ul className="w-full md:w-2/4">
           {state.tasks.map((task) => (

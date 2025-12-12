@@ -15,6 +15,14 @@ const FormComponent = () => {
     dispatch({ type: "SET_INPUT_VALUE", payload: "" });
   };
 
+  const handelUpdate = (e) => {
+    e.preventDefault();
+    dispatch({ type: "UPDATE_TASK" });
+    dispatch({ type: "SET_INPUT_VALUE", payload: "" });
+    dispatch({ type: "SET_ITEM_TO_BE_UPDATED_ID", payload: 0 });
+    dispatch({ type: "SET_IS_UPDATING" });
+  };
+
   const handleChange = (e) => {
     dispatch({ type: "SET_INPUT_VALUE", payload: e.target.value });
   };
@@ -24,7 +32,10 @@ const FormComponent = () => {
   }, [state]);
   return (
     <div className="w-full md:w-2/4">
-      <form onSubmit={handleSubmit} className="flex gap-4 w-full p-5">
+      <form
+        onSubmit={state.isUpdating ? handelUpdate : handleSubmit}
+        className="flex gap-4 w-full p-5"
+      >
         <input
           type="text"
           placeholder="Describe your next task here..."
@@ -36,7 +47,7 @@ const FormComponent = () => {
           type="submit"
           className="px-4 py-2 bg-violet-600 text-white rounded-md"
         >
-          Add Task
+          {state.isUpdating ? "Update Task" : "Add Task"}
         </button>
       </form>
     </div>

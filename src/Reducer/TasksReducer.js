@@ -10,5 +10,32 @@ export const TasksReducer = (
       return { ...state, tasks: [...state.tasks, payload] };
     case "SET_INPUT_VALUE":
       return { ...state, inputValue: payload };
+    case "SET_IS_UPDATING":
+      return { ...state, isUpdating: !state.isUpdating };
+    case "SET_ITEM_TO_BE_UPDATED_ID":
+      return { ...state, itemToBeUpdatedId: payload };
+    case "UPDATE_TASK":
+      return {
+        ...state,
+        tasks: state.tasks.map((task) => {
+          if (task.id === state.itemToBeUpdatedId)
+            return { ...task, task: state.inputValue };
+          return task;
+        }),
+      };
+    case "DELETE_TASK":
+      return {
+        ...state,
+        tasks: state.tasks.filter((task) => task.id !== payload),
+      };
+    case "TOGGLE_COMPLETE":
+      return {
+        ...state,
+        tasks: state.tasks.map((task) => {
+          if (task.id === payload)
+            return { ...task, isComplete: !task.isComplete };
+          return task;
+        }),
+      };
   }
 };
